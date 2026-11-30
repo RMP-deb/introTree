@@ -4,5 +4,6 @@ bibentry(
   author = person("Ruben", "Muller-Perol"),
   year   = "2026",
   note   = paste("R package version", meta$Version),
-  url    = "https://github.com/RMP-deb/introTree"
+  url    = "https://github.com/RMP-deb/introTree",
+  doi    = "10.5281/zenodo.24698549"
 )
