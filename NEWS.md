@@ -1,3 +1,15 @@
+# introTree (development version)
+
+* New wrapper functions so the `DStatFilter` reference class no longer has to
+  be used directly:
+  * `filterDStats()` loads, filters and returns the filtered table in one
+    call, and can write it to CSV with `file =`.
+  * `runDStatFilter()` does the same but returns the whole `DStatFilter`
+    object.
+* `loadTree()` now also accepts an `ape` `phylo` object, and `loadTable()` a
+  data frame, as well as file paths.
+* Expanded README.
+
 # introTree 0.1.0
 
 * First tagged release.

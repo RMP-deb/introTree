@@ -34,8 +34,9 @@ DStatFilter <- setRefClass("DStatFilter",
   methods = list(
 
     # Read the tree, root it, and work out the depth lookup table
+    # 'file' can be a Newick file path or an ape 'phylo' object
     loadTree = function(file, outgroup_name) {
-      tr <- read.tree(file)
+      tr <- if (inherits(file, c("phylo", "multiPhylo"))) file else read.tree(file)
       if (inherits(tr, "multiPhylo")) {
         stop("Tree file must contain exactly one tree")
       }
@@ -65,9 +66,14 @@ DStatFilter <- setRefClass("DStatFilter",
     },
 
     # Read the D-statistic table
+    # 'file' can be a file path or a data frame already in R
     loadTable = function(file) {
-      d <- read.table(file, header = TRUE, stringsAsFactors = FALSE,
-                      check.names = FALSE)
+      if (is.data.frame(file)) {
+        d <- as.data.frame(file, stringsAsFactors = FALSE)
+      } else {
+        d <- read.table(file, header = TRUE, stringsAsFactors = FALSE,
+                        check.names = FALSE)
+      }
 
       # rename Dsuite style column names to H1 H2 H3 Z
       names(d)[names(d) == "P1"]      <- "H1"

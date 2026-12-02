@@ -1,4 +1,4 @@
-export(DStatFilter)
+export(DStatFilter, filterDStats, runDStatFilter)
 exportClasses(DStatFilter)
 import(methods)
 importFrom(ape, read.tree, root, compute.brlen, mrca, node.depth.edgelength)

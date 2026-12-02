@@ -23,8 +23,10 @@ D-statistic results, keeps only the rows whose topology agrees with the tree
 \section{Methods}{
 \describe{
   \item{\code{loadTree(file, outgroup_name)}}{read a single-tree Newick file
-    and root it on the outgroup. Returns the object invisibly.}
-  \item{\code{loadTable(file)}}{read a table with columns \code{H1}, \code{H2},
+    (or use an \code{ape} \code{phylo} object) and root it on the outgroup.
+    Returns the object invisibly.}
+  \item{\code{loadTable(file)}}{read a whitespace-delimited file (or use a
+    data frame) with columns \code{H1}, \code{H2},
     \code{H3} and \code{Z} (Dsuite names \code{P1}, \code{P2}, \code{P3},
     \code{Z-score} are renamed); species labels are read as character.
     Returns the object invisibly.}
@@ -41,6 +43,10 @@ D-statistic results, keeps only the rows whose topology agrees with the tree
 }
 }
 \details{
+For most uses, \code{\link{filterDStats}} and \code{\link{runDStatFilter}}
+do the same work in a single call without creating the object by hand.
+
+
 A positive Z is taken to mean H3 shares more derived alleles with H2 (the
 usual (ABBA - BABA) / (ABBA + BABA) convention).
 }

@@ -140,3 +140,56 @@ test_that("show prints an object summary", {
 
   expect_output(print(f), "DStatFilter object")
 })
+
+test_that("filterDStats matches the reference class result", {
+  p <- make_tiny()
+  on.exit(unlink(c(p$tree, p$table)), add = TRUE)
+
+  f <- DStatFilter$new()$loadTree(p$tree, "O")$loadTable(p$table)$filter(
+    z_threshold = 4)
+  res <- filterDStats(p$tree, p$table, "O", z_threshold = 4)
+
+  expect_s3_class(res, "data.frame")
+  expect_equal(res, f$result)
+})
+
+test_that("filterDStats accepts a phylo object and a data frame", {
+  rows <- data.frame(H1 = c("A", "A"), H2 = c("B", "C"), H3 = c("C", "B"),
+                     Z = c(4.2, 3.5))
+  tr <- ape::read.tree(text = "(((A,B),C),D,O);")
+
+  res <- filterDStats(tr, rows, "O")
+
+  expect_equal(nrow(res), 1)
+  expect_equal(res$H1, "A")
+  expect_equal(res$H2, "B")
+})
+
+test_that("filterDStats writes a CSV when file is given", {
+  p <- make_tiny()
+  out <- tempfile(fileext = ".csv")
+  on.exit(unlink(c(p$tree, p$table, out)), add = TRUE)
+
+  res <- suppressMessages(filterDStats(p$tree, p$table, "O", file = out))
+
+  expect_true(file.exists(out))
+  expect_equal(nrow(read.csv(out)), nrow(res))
+})
+
+test_that("runDStatFilter returns a filtered DStatFilter object", {
+  p <- make_tiny()
+  on.exit(unlink(c(p$tree, p$table)), add = TRUE)
+
+  f <- runDStatFilter(p$tree, p$table, "O")
+
+  expect_s4_class(f, "DStatFilter")
+  expect_equal(f$outgroup, "O")
+  expect_equal(nrow(f$result), 2)
+})
+
+test_that("wrappers pass on input errors", {
+  p <- make_tiny()
+  on.exit(unlink(c(p$tree, p$table)), add = TRUE)
+
+  expect_error(filterDStats(p$tree, p$table, "nope"), "not a tip")
+})

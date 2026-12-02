@@ -1,6 +1,6 @@
 Package: introTree
 Title: Tree-Aware Filtering of D-Statistic Tables
-Version: 0.1.0
+Version: 0.1.0.9000
 Authors@R: person("Ruben", "Muller-Perol", email = "rubenmullerperol@gmail.com", role = c("aut", "cre"))
 Description: Filters tables of D-statistic (ABBA-BABA test) results so that
     only trios whose H1 and H2 pairing agrees with a rooted species tree are
