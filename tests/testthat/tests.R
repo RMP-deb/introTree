@@ -193,3 +193,20 @@ test_that("wrappers pass on input errors", {
 
   expect_error(filterDStats(p$tree, p$table, "nope"), "not a tip")
 })
+
+test_that("significant_only keeps only rows above the threshold", {
+  p <- make_tiny()
+  on.exit(unlink(c(p$tree, p$table)), add = TRUE)
+
+  all_rows <- filterDStats(p$tree, p$table, "O", z_threshold = 4)
+  sig_rows <- filterDStats(p$tree, p$table, "O", z_threshold = 4,
+                           significant_only = TRUE)
+  f <- runDStatFilter(p$tree, p$table, "O", z_threshold = 4,
+                      significant_only = TRUE)
+
+  expect_equal(nrow(all_rows), 2)
+  expect_equal(nrow(sig_rows), 1)
+  expect_true(all(sig_rows$significant))
+  expect_equal(sig_rows$abs_Z, 4.2)
+  expect_equal(f$result, sig_rows)
+})

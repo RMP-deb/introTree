@@ -92,7 +92,8 @@ DStatFilter <- setRefClass("DStatFilter",
     },
 
     # Keep only rows where H1 and H2 are closer to each other than to H3
-    filter = function(z_threshold = 3) {
+    # significant_only = TRUE drops rows that are not significant
+    filter = function(z_threshold = 3, significant_only = FALSE) {
       if (nrow(depth) == 0) stop("Run loadTree() first")
       d <- data
 
@@ -123,6 +124,7 @@ DStatFilter <- setRefClass("DStatFilter",
       d$p           <- 2 * pnorm(-d$abs_Z)
       d$p_adj       <- p.adjust(d$p, method = "BH")
       d$significant <- d$abs_Z > z_threshold
+      if (significant_only) d <- d[d$significant, ]
 
       # strongest signals first
       d <- d[order(-d$abs_Z), ]

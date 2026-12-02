@@ -76,8 +76,9 @@ res <- filterDStats(tree_file, table_file, outgroup = "outgroup", z_threshold = 
 res <- filterDStats(tree_file, table_file, outgroup = "outgroup",
                     file = "dstat_filtered.csv")
 
-# only the significant trios
-res[res$significant, ]
+# return only the significant trios
+res <- filterDStats(tree_file, table_file, outgroup = "outgroup",
+                    significant_only = TRUE)
 ```
 
 If the tree or table is already loaded in R, pass it in directly:
@@ -144,6 +145,10 @@ strongest signal (largest `|Z|`) down. It adds these columns:
 | `p_adj` | Benjamini-Hochberg adjusted `p` (for information only) |
 | `significant` | `abs_Z > z_threshold` (default 3) |
 
+By default every tree-congruent row is returned and `significant` marks
+which ones pass the threshold. Use `significant_only = TRUE` to return only
+the significant rows.
+
 Significance is based on the Z-score threshold, following common practice
 for D-statistics. `p` and `p_adj` are included for reference and do not
 affect `significant`.
@@ -181,7 +186,7 @@ still use step by step:
 f <- DStatFilter$new()
 f$loadTree(tree_file, "outgroup")
 f$loadTable(table_file)
-f$filter(z_threshold = 3)
+f$filter(z_threshold = 3)          # or filter(significant_only = TRUE)
 f$saveResult("dstat_filtered.csv")
 f$result
 ```

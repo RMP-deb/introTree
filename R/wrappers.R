@@ -18,17 +18,20 @@
 # reference class directly.
 
 # Load, filter and return the whole DStatFilter object
-runDStatFilter <- function(tree, table, outgroup, z_threshold = 3) {
+runDStatFilter <- function(tree, table, outgroup, z_threshold = 3,
+                           significant_only = FALSE) {
   f <- DStatFilter$new()
   f$loadTree(tree, outgroup)
   f$loadTable(table)
-  f$filter(z_threshold = z_threshold)
+  f$filter(z_threshold = z_threshold, significant_only = significant_only)
   f
 }
 
 # Load, filter and return only the filtered table (optionally saved to CSV)
-filterDStats <- function(tree, table, outgroup, z_threshold = 3, file = NULL) {
-  f <- runDStatFilter(tree, table, outgroup, z_threshold = z_threshold)
+filterDStats <- function(tree, table, outgroup, z_threshold = 3,
+                         significant_only = FALSE, file = NULL) {
+  f <- runDStatFilter(tree, table, outgroup, z_threshold = z_threshold,
+                      significant_only = significant_only)
   if (!is.null(file)) f$saveResult(file)
   f$result
 }

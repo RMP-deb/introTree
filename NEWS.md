@@ -6,6 +6,9 @@
     call, and can write it to CSV with `file =`.
   * `runDStatFilter()` does the same but returns the whole `DStatFilter`
     object.
+* New `significant_only` argument in `filter()`, `filterDStats()` and
+  `runDStatFilter()`. With `significant_only = TRUE` only rows with
+  `abs(Z) > z_threshold` are returned.
 * `loadTree()` now also accepts an `ape` `phylo` object, and `loadTable()` a
   data frame, as well as file paths.
 * Expanded README.

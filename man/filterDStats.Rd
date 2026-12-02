@@ -10,9 +10,11 @@ pairing agrees with the tree, and mark significant rows.
 \code{runDStatFilter()} returns the whole \code{DStatFilter} object.
 }
 \usage{
-filterDStats(tree, table, outgroup, z_threshold = 3, file = NULL)
+filterDStats(tree, table, outgroup, z_threshold = 3,
+             significant_only = FALSE, file = NULL)
 
-runDStatFilter(tree, table, outgroup, z_threshold = 3)
+runDStatFilter(tree, table, outgroup, z_threshold = 3,
+               significant_only = FALSE)
 }
 \arguments{
   \item{tree}{path to a Newick file containing exactly one tree, or an
@@ -25,6 +27,9 @@ runDStatFilter(tree, table, outgroup, z_threshold = 3)
     contain the outgroup are dropped.}
   \item{z_threshold}{rows with \code{abs(Z) > z_threshold} are marked as
     significant. Defaults to 3.}
+  \item{significant_only}{if \code{TRUE}, only the significant rows are
+    returned. If \code{FALSE} (the default), all tree-congruent rows are
+    returned and \code{significant} marks which pass \code{z_threshold}.}
   \item{file}{optional path. If given, the filtered table is also written
     there as a CSV file.}
 }
@@ -48,6 +53,10 @@ table_file <- system.file("extdata", "example_dstats.txt",
 # filtered table only
 res <- filterDStats(tree_file, table_file, outgroup = "outgroup")
 head(res)
+
+# only the significant trios
+filterDStats(tree_file, table_file, outgroup = "outgroup",
+             significant_only = TRUE)
 
 # the whole object, e.g. to look at the rooted tree or the raw table
 f <- runDStatFilter(tree_file, table_file, outgroup = "outgroup",

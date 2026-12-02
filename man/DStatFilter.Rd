@@ -30,11 +30,12 @@ D-statistic results, keeps only the rows whose topology agrees with the tree
     \code{H3} and \code{Z} (Dsuite names \code{P1}, \code{P2}, \code{P3},
     \code{Z-score} are renamed); species labels are read as character.
     Returns the object invisibly.}
-  \item{\code{filter(z_threshold = 3)}}{keep tree-congruent rows, add
+  \item{\code{filter(z_threshold = 3, significant_only = FALSE)}}{keep tree-congruent rows, add
     \code{congruent}, \code{abs_Z}, \code{p}, \code{p_adj} (Benjamini-Hochberg)
     and \code{significant}, sorted by decreasing \code{abs_Z}. Significance is
     based on \code{abs_Z > z_threshold}; \code{p} and \code{p_adj} are
-    informational only. Rows containing the outgroup are dropped. Returns the
+    informational only. With \code{significant_only = TRUE}, rows that are
+    not significant are dropped too. Rows containing the outgroup are dropped. Returns the
     object invisibly.}
   \item{\code{saveResult(file)}}{write \code{result} to a CSV file and return
     the object invisibly.}
