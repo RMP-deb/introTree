@@ -6,6 +6,9 @@
     call, and can write it to CSV with `file =`.
   * `runDStatFilter()` does the same but returns the whole `DStatFilter`
     object.
+* New accessors `dstatResult()`, `dstatData()` and `dstatTree()` return the
+  filtered table, the loaded table and the rooted tree from a `DStatFilter`
+  object without using `f$...`.
 * New `significant_only` argument in `filter()`, `filterDStats()` and
   `runDStatFilter()`. With `significant_only = TRUE` only rows with
   `abs(Z) > z_threshold` are returned.

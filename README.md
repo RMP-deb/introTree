@@ -4,7 +4,7 @@
 
 **Tree-aware filtering of D-statistic (ABBA-BABA) tables.**
 
-Tools such as [ANGSD](https://www.popgen.dk/angsd/) and
+Tools such as [ANGSD](https://github.com/ANGSD/angsd) and
 [Dsuite](https://github.com/millanek/Dsuite) can report a D-statistic for
 every arrangement of every trio of populations or species. Only the
 arrangement whose H1 and H2 pairing agrees with the species tree is
@@ -97,10 +97,12 @@ To keep the rooted tree and the unfiltered table as well, use
 ```r
 f <- runDStatFilter(tree_file, table_file, outgroup = "outgroup")
 f            # summary: tips in tree, rows loaded, rows after filter
-f$result     # filtered table (same as filterDStats())
-f$data       # table as loaded
-f$tree       # tree rooted on the outgroup
+dstatResult(f)   # filtered table (same as filterDStats())
+dstatData(f)     # table as loaded
+dstatTree(f)     # tree rooted on the outgroup
 ```
+
+These are the same as `f$result`, `f$data` and `f$tree`.
 
 ## Input
 
@@ -142,7 +144,7 @@ strongest signal (largest `|Z|`) down. It adds these columns:
 | `congruent` | always `TRUE` in the output (the row agrees with the tree) |
 | `abs_Z` | `abs(Z)` |
 | `p` | two-sided p-value from `Z` (for information only) |
-| `p_adj` | Benjamini-Hochberg adjusted `p` (for information only) |
+| `p_adj` | Benjamini-Hochberg adjusted `p` (for information only; see [Citation](#citation)) |
 | `significant` | `abs_Z > z_threshold` (default 3) |
 
 By default every tree-congruent row is returned and `significant` marks
@@ -225,6 +227,12 @@ Please also cite the D-statistic method: Durand, E. Y., Patterson, N.,
 Reich, D., & Slatkin, M. (2011). Testing for ancient admixture between
 closely related populations. *Molecular Biology and Evolution*, 28(8),
 2239–2252. <https://doi.org/10.1093/molbev/msr048>
+
+If you report the `p_adj` values, please also cite the Benjamini-Hochberg
+correction: Benjamini, Y., & Hochberg, Y. (1995). Controlling the false
+discovery rate: a practical and powerful approach to multiple testing.
+*Journal of the Royal Statistical Society: Series B (Methodological)*,
+57(1), 289–300. doi:10.1111/j.2517-6161.1995.tb02031.x
 
 ## Licence
 

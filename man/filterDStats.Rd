@@ -41,7 +41,8 @@ and \code{significant}. \code{p} and \code{p_adj} are informational only;
 \code{significant} is based on \code{z_threshold}.
 
 \code{runDStatFilter()}: a \code{\link{DStatFilter}} object with the tree,
-the loaded table (\code{$data}) and the filtered table (\code{$result}).
+the loaded table and the filtered table. Use \code{\link{dstatResult}},
+\code{\link{dstatData}} and \code{\link{dstatTree}} to get them.
 }
 \seealso{\code{\link{DStatFilter}} for the underlying reference class.}
 \examples{
@@ -62,5 +63,5 @@ filterDStats(tree_file, table_file, outgroup = "outgroup",
 f <- runDStatFilter(tree_file, table_file, outgroup = "outgroup",
                     z_threshold = 5)
 f
-f$tree
+dstatTree(f)
 }

@@ -35,3 +35,28 @@ filterDStats <- function(tree, table, outgroup, z_threshold = 3,
   if (!is.null(file)) f$saveResult(file)
   f$result
 }
+
+# Accessors: get parts of a DStatFilter object without using f$...
+checkDStatFilter <- function(x) {
+  if (!is(x, "DStatFilter")) {
+    stop("Expected a DStatFilter object, e.g. from runDStatFilter()")
+  }
+}
+
+# filtered table
+dstatResult <- function(x) {
+  checkDStatFilter(x)
+  x$result
+}
+
+# table as loaded
+dstatData <- function(x) {
+  checkDStatFilter(x)
+  x$data
+}
+
+# tree rooted on the outgroup
+dstatTree <- function(x) {
+  checkDStatFilter(x)
+  x$tree
+}

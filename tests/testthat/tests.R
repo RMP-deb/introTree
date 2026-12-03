@@ -210,3 +210,16 @@ test_that("significant_only keeps only rows above the threshold", {
   expect_equal(sig_rows$abs_Z, 4.2)
   expect_equal(f$result, sig_rows)
 })
+
+test_that("accessors return the object's parts", {
+  p <- make_tiny()
+  on.exit(unlink(c(p$tree, p$table)), add = TRUE)
+
+  f <- runDStatFilter(p$tree, p$table, "O")
+
+  expect_equal(dstatResult(f), f$result)
+  expect_equal(dstatData(f), f$data)
+  expect_s3_class(dstatTree(f), "phylo")
+  expect_equal(dstatTree(f), f$tree)
+  expect_error(dstatResult(data.frame()), "DStatFilter object")
+})
