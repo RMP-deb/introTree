@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "introTree: Tree-Aware Filtering of D-Statistic Tables"
+abstract: "Filters tables of D-statistic (ABBA-BABA test) results so that only trios whose H1 and H2 pairing agrees with a rooted species tree are kept."
+type: software
+version: 0.1.0
+doi: 10.5281/zenodo.24698549
+date-released: 2026-11-16
+license: GPL-3.0-or-later
+repository-code: "https://github.com/RMP-deb/introTree"
+authors:
+  - family-names: "Muller-Perol"
+    given-names: "Ruben"
