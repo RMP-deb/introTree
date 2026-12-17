@@ -23,16 +23,19 @@ D-statistic results, keeps only the rows whose topology agrees with the tree
 \section{Methods}{
 \describe{
   \item{\code{loadTree(file, outgroup_name)}}{read a single-tree Newick file
-    and root it on the outgroup. Returns the object invisibly.}
-  \item{\code{loadTable(file)}}{read a table with columns \code{H1}, \code{H2},
+    (or use an \code{ape} \code{phylo} object) and root it on the outgroup.
+    Returns the object invisibly.}
+  \item{\code{loadTable(file)}}{read a whitespace-delimited file (or use a
+    data frame) with columns \code{H1}, \code{H2},
     \code{H3} and \code{Z} (Dsuite names \code{P1}, \code{P2}, \code{P3},
     \code{Z-score} are renamed); species labels are read as character.
     Returns the object invisibly.}
-  \item{\code{filter(z_threshold = 3)}}{keep tree-congruent rows, add
+  \item{\code{filter(z_threshold = 3, significant_only = FALSE)}}{keep tree-congruent rows, add
     \code{congruent}, \code{abs_Z}, \code{p}, \code{p_adj} (Benjamini-Hochberg)
     and \code{significant}, sorted by decreasing \code{abs_Z}. Significance is
     based on \code{abs_Z > z_threshold}; \code{p} and \code{p_adj} are
-    informational only. Rows containing the outgroup are dropped. Returns the
+    informational only. With \code{significant_only = TRUE}, rows that are
+    not significant are dropped too. Rows containing the outgroup are dropped. Returns the
     object invisibly.}
   \item{\code{saveResult(file)}}{write \code{result} to a CSV file and return
     the object invisibly.}
@@ -41,6 +44,10 @@ D-statistic results, keeps only the rows whose topology agrees with the tree
 }
 }
 \details{
+For most uses, \code{\link{filterDStats}} and \code{\link{runDStatFilter}}
+do the same work in a single call without creating the object by hand.
+
+
 A positive Z is taken to mean H3 shares more derived alleles with H2 (the
 usual (ABBA - BABA) / (ABBA + BABA) convention).
 }

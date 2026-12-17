@@ -3,7 +3,7 @@ message: "If you use this software, please cite it as below."
 title: "introTree: Tree-Aware Filtering of D-Statistic Tables"
 abstract: "Filters tables of D-statistic (ABBA-BABA test) results so that only trios whose H1 and H2 pairing agrees with a rooted species tree are kept."
 type: software
-version: 0.1.0
+version: 1.0.0
 doi: 10.5281/zenodo.24698549
 date-released: 2026-11-16
 license: GPL-3.0-or-later

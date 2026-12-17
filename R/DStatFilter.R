@@ -34,8 +34,9 @@ DStatFilter <- setRefClass("DStatFilter",
   methods = list(
 
     # Read the tree, root it, and work out the depth lookup table
+    # 'file' can be a Newick file path or an ape 'phylo' object
     loadTree = function(file, outgroup_name) {
-      tr <- read.tree(file)
+      tr <- if (inherits(file, c("phylo", "multiPhylo"))) file else read.tree(file)
       if (inherits(tr, "multiPhylo")) {
         stop("Tree file must contain exactly one tree")
       }
@@ -65,9 +66,14 @@ DStatFilter <- setRefClass("DStatFilter",
     },
 
     # Read the D-statistic table
+    # 'file' can be a file path or a data frame already in R
     loadTable = function(file) {
-      d <- read.table(file, header = TRUE, stringsAsFactors = FALSE,
-                      check.names = FALSE)
+      if (is.data.frame(file)) {
+        d <- as.data.frame(file, stringsAsFactors = FALSE)
+      } else {
+        d <- read.table(file, header = TRUE, stringsAsFactors = FALSE,
+                        check.names = FALSE)
+      }
 
       # rename Dsuite style column names to H1 H2 H3 Z
       names(d)[names(d) == "P1"]      <- "H1"
@@ -86,7 +92,8 @@ DStatFilter <- setRefClass("DStatFilter",
     },
 
     # Keep only rows where H1 and H2 are closer to each other than to H3
-    filter = function(z_threshold = 3) {
+    # significant_only = TRUE drops rows that are not significant
+    filter = function(z_threshold = 3, significant_only = FALSE) {
       if (nrow(depth) == 0) stop("Run loadTree() first")
       d <- data
 
@@ -117,6 +124,7 @@ DStatFilter <- setRefClass("DStatFilter",
       d$p           <- 2 * pnorm(-d$abs_Z)
       d$p_adj       <- p.adjust(d$p, method = "BH")
       d$significant <- d$abs_Z > z_threshold
+      if (significant_only) d <- d[d$significant, ]
 
       # strongest signals first
       d <- d[order(-d$abs_Z), ]
