@@ -1,6 +1,9 @@
 # introTree
 
-[![DOI](https://zenodo.org/badge/github/1449749429.svg)](https://doi.org/10.5281/zenodo.24698549)
+[![Zenodo DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24698549.svg)](https://doi.org/10.5281/zenodo.24698549)
+[![CRAN DOI](https://img.shields.io/badge/DOI-10.32614%2FCRAN.package.introTree-blue)](https://doi.org/10.32614/CRAN.package.introTree)
+[![CRAN status](https://www.r-pkg.org/badges/version/introTree)](https://CRAN.R-project.org/package=introTree)
+[![CRAN downloads](https://cranlogs.r-pkg.org/badges/grand-total/introTree)](https://CRAN.R-project.org/package=introTree)
 
 **Tree-aware filtering of D-statistic (ABBA-BABA) tables.**
 
